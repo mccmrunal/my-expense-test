@@ -1,7 +1,7 @@
 name: Test Expense Action
 on: 
   pull_request_target:
-    types: [opened, labeled, synchronized]
+    types: [opened]
   workflow_dispatch:
     inputs:
       prNumber:
