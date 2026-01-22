@@ -1,0 +1,35 @@
+name: Test Expense Action
+on: 
+  pull_request_target:
+    types: [opened, labeled, synchronized]
+  workflow_dispatch:
+    inputs:
+      prNumber:
+        description: 'PR Number'
+        required: true
+        default: '1'
+      amount:
+        description: 'Amount'
+        required: true
+        default: '50'
+
+jobs:
+  expense:
+    runs-on: ubuntu-latest
+    permissions:
+        contents: read
+        pull-requests: write
+        issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Expense Action
+        uses: mccmrunal/expense-action@feat/jwt-auth
+        with:
+          prNumber: ${{ github.event.inputs.prNumber || github.event.pull_request.number }}
+          amount: ${{ github.event.inputs.amount || 50 }}
+        env:
+          EXPENSE_SIGNING_SECRET: ${{ secrets.EXPENSE_SIGNING_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
